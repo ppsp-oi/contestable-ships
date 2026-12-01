@@ -387,6 +387,32 @@
     });
   }
 
+  var OFFLINE_NOTE = "Live trigger temporarily offline — showing latest published feed";
+
+  function isTriggerOffline(err) {
+    if (!err) return true;
+    if (err._offline) return true;
+    var http = err._http || 0;
+    if (http >= 500) return true;
+    var msg = (err && err.message) ? String(err.message) : "";
+    if (!msg) return true;
+    if (msg.indexOf("Failed to fetch") !== -1) return true;
+    if (msg.indexOf("NetworkError") !== -1) return true;
+    if (msg.indexOf("Load failed") !== -1) return true;
+    if (msg.indexOf("Live trigger is not configured") !== -1) return true;
+    if (msg.indexOf("Live trigger temporarily offline") !== -1) return true;
+    if (msg.indexOf("Network request failed") !== -1) return true;
+    return false;
+  }
+
+  function showOfflineFeed() {
+    state.live = false;
+    state.liveNote = OFFLINE_NOTE;
+    state.error = "";
+    render();
+    return loadFeed();
+  }
+
   function triggerFetch(path, options) {
     if (!state.triggerUrl) {
       return Promise.reject(new Error("Live trigger is not configured."));
@@ -395,9 +421,20 @@
     opts.cache = "no-store";
     opts.mode = "cors";
     return fetch(state.triggerUrl + path, opts).then(function (res) {
+      if (res.status >= 500) {
+        var offline = new Error("Live trigger temporarily offline.");
+        offline._http = res.status;
+        offline._offline = true;
+        throw offline;
+      }
       return res.json().then(function (data) {
         data._http = res.status;
         return data;
+      }, function () {
+        var bad = new Error(res.ok ? "Live trigger returned an invalid response." : "Live trigger temporarily offline.");
+        bad._http = res.status;
+        bad._offline = !res.ok;
+        throw bad;
       });
     });
   }
@@ -474,11 +511,9 @@
     return loadTrigger().then(function () {
       if (!state.triggerUrl) {
         if (!fromOpen) {
-          state.liveNote = "";
-          state.error = "";
-          return loadFeed();
+          return showOfflineFeed();
         }
-        return null;
+        return loadFeed();
       }
       return triggerFetch("/refresh", { method: "POST" }).then(function (data) {
         if (!data) throw new Error("No response from the live trigger.");
@@ -499,10 +534,14 @@
         throw new Error("Unexpected trigger state: " + (data.state || "unknown"));
       }).catch(function (err) {
         if (fromOpen) {
+          // Auto-refresh on open stays quiet: keep the published list, no status flash.
           state.error = "";
           state.liveNote = "";
           render();
-          return null;
+          return loadFeed();
+        }
+        if (isTriggerOffline(err)) {
+          return showOfflineFeed();
         }
         state.live = false;
         state.liveNote = "";
