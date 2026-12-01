@@ -1,36 +1,16 @@
 {
-  "generated_at_aedt": "2026-12-01T23:53:59+11:00",
-  "sweep_at_aedt": "2026-12-01T08:00:00+11:00",
-  "sweep_id": "2026-12-01_0800",
+  "generated_at_aedt": "2026-12-01T23:59:03+11:00",
+  "sweep_at_aedt": "2026-12-01T23:58:29+11:00",
+  "sweep_id": "2026-12-01_2358",
   "timezone": "Australia/Melbourne",
   "counts": {
-    "total": 25,
-    "AUMEL": 11,
-    "AUGEX": 14,
+    "total": 21,
+    "AUMEL": 8,
+    "AUGEX": 13,
     "AUWEP": 0,
-    "new": 3
+    "new": 2
   },
   "ships": [
-    {
-      "vessel_name": "Akuna",
-      "imo": "9470806",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-02T20:00:00+11:00",
-        "display": "Wed 02 Dec 2026, 20:00 AEDT"
-      },
-      "origin": "Adelaide, Australia",
-      "vessel_type": "Bulk Carrier",
-      "flag": "Bahamas",
-      "loa_m": 169,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 17874,
-      "dwt": 26544,
-      "agency": null,
-      "contestable_status": "New"
-    },
     {
       "vessel_name": "Al Danah",
       "imo": "9614103",
@@ -72,66 +52,6 @@
       "contestable_status": "Unallocated"
     },
     {
-      "vessel_name": "CSK Valiant",
-      "imo": "9782613",
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-05T20:00:00+11:00",
-        "display": "Sat 05 Dec 2026, 20:00 AEDT"
-      },
-      "origin": "Seria Oil Term., Brunei",
-      "vessel_type": "Tanker",
-      "flag": "Singapore",
-      "loa_m": 250,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 63497,
-      "dwt": 114623,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "Adelie",
-      "imo": null,
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-06T04:00:00+11:00",
-        "display": "Sun 06 Dec 2026, 04:00 AEDT"
-      },
-      "origin": null,
-      "vessel_type": null,
-      "flag": null,
-      "loa_m": 188,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": null,
-      "dwt": null,
-      "agency": "Borthwick",
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "Guang Wu Kou",
-      "imo": "9990246",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-07T18:00:00+11:00",
-        "display": "Mon 07 Dec 2026, 18:00 AEDT"
-      },
-      "origin": "San Antonio, Chile",
-      "vessel_type": "Ro-Ro",
-      "flag": "Liberia",
-      "loa_m": null,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 72255,
-      "dwt": 19086,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
       "vessel_name": "Atlantic Falcon",
       "imo": "9789257",
       "port": "Geelong",
@@ -148,26 +68,6 @@
       "draught_m": null,
       "gt": 29667,
       "dwt": 49951,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "Modern Link",
-      "imo": "9188829",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-09T12:00:00+11:00",
-        "display": "Wed 09 Dec 2026, 12:00 AEDT"
-      },
-      "origin": "Ulsan, Korea",
-      "vessel_type": "Ro-Ro",
-      "flag": "Marshall Islands",
-      "loa_m": 164,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 33831,
-      "dwt": 10817,
       "agency": null,
       "contestable_status": "Unallocated"
     },
@@ -232,26 +132,6 @@
       "contestable_status": "Unallocated"
     },
     {
-      "vessel_name": "AAL Kembla",
-      "imo": "9498353",
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-11T01:00:00+11:00",
-        "display": "Fri 11 Dec 2026, 01:00 AEDT"
-      },
-      "origin": "Hong Kong Anch., Hong Kong",
-      "vessel_type": "General Cargo",
-      "flag": "Liberia",
-      "loa_m": 193.81,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 23930,
-      "dwt": 32173,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
       "vessel_name": "Creole Sun",
       "imo": "9850214",
       "port": "Geelong",
@@ -268,7 +148,7 @@
       "draught_m": null,
       "gt": 29987,
       "dwt": 49760,
-      "agency": null,
+      "agency": "GULF",
       "contestable_status": "Unallocated"
     },
     {
@@ -308,7 +188,7 @@
       "draught_m": null,
       "gt": 16084,
       "dwt": 27128,
-      "agency": null,
+      "agency": "ISS",
       "contestable_status": "Unallocated"
     },
     {
@@ -432,6 +312,26 @@
       "contestable_status": "Unallocated"
     },
     {
+      "vessel_name": "Bougainville",
+      "imo": "9581693",
+      "port": "Melbourne",
+      "port_code": "AUMEL",
+      "eta_aedt": {
+        "iso": "2026-12-13T18:00:00+11:00",
+        "display": "Sun 13 Dec 2026, 18:00 AEDT"
+      },
+      "origin": "Singapore, Singapore",
+      "vessel_type": "Tanker",
+      "flag": "Marshall Islands",
+      "loa_m": 183,
+      "beam_m": null,
+      "draught_m": null,
+      "gt": 29980,
+      "dwt": 50626,
+      "agency": null,
+      "contestable_status": "Unallocated"
+    },
+    {
       "vessel_name": "Bird of Paradise",
       "imo": "1014618",
       "port": "Melbourne",
@@ -452,22 +352,22 @@
       "contestable_status": "Unallocated"
     },
     {
-      "vessel_name": "Bougainville",
-      "imo": "9581693",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
+      "vessel_name": "HAKATAJIMA SUNSHINE",
+      "imo": "1015208",
+      "port": "Geelong",
+      "port_code": "AUGEX",
       "eta_aedt": {
-        "iso": "2026-12-14T07:00:00+11:00",
-        "display": "Mon 14 Dec 2026, 07:00 AEDT"
+        "iso": "2026-12-14T11:01:00+11:00",
+        "display": "Mon 14 Dec 2026, 11:01 AEDT"
       },
-      "origin": "Singapore, Singapore",
+      "origin": null,
       "vessel_type": "Tanker",
-      "flag": "Marshall Islands",
-      "loa_m": 183,
+      "flag": "Panama",
+      "loa_m": null,
       "beam_m": null,
       "draught_m": null,
-      "gt": 29980,
-      "dwt": 50626,
+      "gt": null,
+      "dwt": 49953,
       "agency": null,
       "contestable_status": "Unallocated"
     },
@@ -477,8 +377,8 @@
       "port": "Geelong",
       "port_code": "AUGEX",
       "eta_aedt": {
-        "iso": "2026-12-15T04:00:00+11:00",
-        "display": "Tue 15 Dec 2026, 04:00 AEDT"
+        "iso": "2026-12-15T07:00:00+11:00",
+        "display": "Tue 15 Dec 2026, 07:00 AEDT"
       },
       "origin": "Nansha, China",
       "vessel_type": "Bulk Carrier",
@@ -490,6 +390,26 @@
       "dwt": 82711,
       "agency": null,
       "contestable_status": "New"
+    },
+    {
+      "vessel_name": "YANGZE 51",
+      "imo": "1043188",
+      "port": "Geelong",
+      "port_code": "AUGEX",
+      "eta_aedt": {
+        "iso": "2026-12-15T12:00:00+11:00",
+        "display": "Tue 15 Dec 2026, 12:00 AEDT"
+      },
+      "origin": null,
+      "vessel_type": "Tanker",
+      "flag": "Singapore",
+      "loa_m": null,
+      "beam_m": null,
+      "draught_m": null,
+      "gt": null,
+      "dwt": 50448,
+      "agency": null,
+      "contestable_status": "Unallocated"
     },
     {
       "vessel_name": "Yasa Lotus",
