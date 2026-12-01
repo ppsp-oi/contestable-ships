@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="portview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Read-only list of current contestable ships arriving at Melbourne, Geelong and Westernport.">
+  <meta name="theme-color" content="#04131f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Contestable Ships">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Contestable Ships</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to ship list</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="ppsp-crest.png" width="210" height="178" alt="Port Phillip Sea Pilots">
+        <div class="brand-text">
+          <h1>Contestable Ships</h1>
+          <p class="sub">Current eligible vessels · Melbourne, Geelong &amp; Westernport</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <p class="freshness" id="freshness" aria-live="polite">Loading current ships…</p>
+        <button type="button" class="btn btn-primary" id="refreshBtn">
+          <span class="spin" aria-hidden="true"></span>
+          Refresh
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="main">
+    <section class="counts" id="counts" aria-label="Ship counts by port"></section>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter by port">
+        <button type="button" class="pill" data-port="ALL" aria-pressed="true">All</button>
+        <button type="button" class="pill" data-port="AUMEL" aria-pressed="false">Melbourne</button>
+        <button type="button" class="pill" data-port="AUGEX" aria-pressed="false">Geelong</button>
+        <button type="button" class="pill" data-port="AUWEP" aria-pressed="false">Westernport</button>
+      </div>
+      <div class="search-wrap">
+        <label class="visually-hidden" for="search">Search by vessel, IMO, agency or origin</label>
+        <input class="search" id="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search vessel, IMO, agency or origin">
+      </div>
+      <div class="sort-wrap">
+        <label class="visually-hidden" for="sort">Sort ships</label>
+        <select class="sort" id="sort">
+          <option value="eta" selected>Sort: ETA soonest</option>
+          <option value="name">Sort: Vessel A–Z</option>
+          <option value="port">Sort: Port</option>
+        </select>
+      </div>
+    </div>
+    <p class="result-meta" id="resultMeta"></p>
+    <div id="results">
+      <div class="table-wrap">
+        <div id="tableView"></div>
+        <footer class="site-footer">
+          <p>Read-only snapshot for captains and management. No login and no action logging. This is not a live AIS position feed — tap Refresh for the latest sweep.</p>
+          <p>Times are Australia/Melbourne (AEDT/AEST). This page is marked <code>noindex, nofollow</code>.</p>
+        </footer>
+      </div>
+      <div class="card-list">
+        <div id="cardView"></div>
+        <footer class="site-footer">
+          <p>Read-only snapshot for captains and management. No login and no action logging. This is not a live AIS position feed — tap Refresh for the latest sweep.</p>
+          <p>Times are Australia/Melbourne (AEDT/AEST). This page is marked <code>noindex, nofollow</code>.</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,847 @@
+/* ========================================================================
+   Contestable Ships Lite — PortVIEW (PVT) theme
+   Self-contained styles for the staged PWA under lite/.
+
+   The :root token block that follows is copied verbatim from the shared
+   PPSP UI kit (rules 2.14 / 2.15):
+     /workspace/ppsp-strategy/reference/ui-style/ppsp-ui.css
+   selector :root, [data-theme="ppsp"], [data-theme="portview"].
+   HUD tokens are deliberately omitted: live Contestable Job Radar uses
+   PortVIEW (PVT) per the direction of OI (operational intelligence role)
+   in release 2026-010.
+
+   Component rules below use only var(--token). They do not hard-code
+   colours, fonts, sizes, radii or shadows outside the :root token
+   definitions. This folder stays 100% self-contained so it can be served
+   locally, from HELM, or from a $0/month static host without the kit path.
+   ======================================================================== */
+
+:root,
+[data-theme="ppsp"],
+[data-theme="portview"] {
+
+  /* ---- Colour: core palette (viewer.html :root) ---- */
+  --bg: #04131f;
+  --bg2: #072235;
+  --panel: #0a2a40;
+  --line: #0f3653;
+  --text: #d8ecf5;
+  --dim: #7fa3b8;
+  --accent: #3fd0c9;
+  --accent2: #f5b942;
+  --new: rgba(63, 208, 201, 0.28);
+  --danger: #ff6b6b;
+
+  /* ---- Colour: values used in viewer.html rules but not in :root ---- */
+  --text-bright: #fff;                  /* .ship-name, .prov-count, .sum-headline, About name, NSM h3 */
+  --on-accent: #022;                    /* button.primary color */
+  --header-bg: rgba(4, 19, 31, 0.85);   /* header background */
+  --panel-fill: rgba(10, 42, 64, 0.78); /* section background */
+  --shadow: 0 6px 24px rgba(0, 0, 0, .35); /* section, #nsmCard */
+  --row-rule: rgba(15, 54, 83, .6);     /* .row border-bottom */
+  --row-rule-soft: rgba(15, 54, 83, .5); /* .job-row border-bottom */
+  --chip-bg: rgba(245, 185, 66, .12);
+  --chip-border: rgba(245, 185, 66, .35);
+  --card-bg: rgba(4, 19, 31, 0.55);     /* .prov-card, .sum-card */
+  --card-bg-muted: rgba(4, 19, 31, 0.35); /* .prov-card.exem */
+  --bar-track: rgba(255, 255, 255, .08); /* .bar */
+  --heading-dashboard: #9ad0e8;         /* #dashboard h2 */
+  --accent-tint: rgba(63, 208, 201, .14); /* .hdr-link:hover, .about-ver, .about-links a:hover */
+  --accent-spin-track: rgba(63, 208, 201, .35); /* #refreshBtn .spin */
+  --accent-row-hover: rgba(63, 208, 201, .06); /* newships row:hover */
+  --close-btn-text: #ffb0b0;            /* #closeBtn color */
+  --pilot-unassigned: #ff9b8a;          /* .p-unassigned */
+  --failed-card-bg: rgba(245, 185, 66, .09); /* .sum-card.failed */
+  --badge-ships-border: rgba(245, 185, 66, .45); /* .sum-badge.ships */
+  --fail-badge-text: #1b1203;           /* .sum-badge.fail color */
+  --new-ship-line-bg: rgba(245, 185, 66, .10); /* .sum-lines li.new-ship */
+  --quiet-bar: rgba(127, 163, 184, .35); /* .sum-quiet left border */
+  --toast-bg: #2a1a05;
+  --toast-text: #ffe2a8;
+  --toast-shadow: 0 8px 30px rgba(0, 0, 0, .5);
+  --overlay-bg: rgba(2, 10, 17, 0.72);
+  --about-card-start: #0b2a40;
+  --about-card-end: #071c2c;
+  --about-border: #1d4a6a;
+  --about-shadow: 0 18px 60px rgba(0, 0, 0, .6);
+
+  /* Provider colours (.prov-card.* --prov and NSM .nc-badge.*) */
+  --prov-ppsp: #3fd0c9;
+  --prov-apg: #6ea8fe;
+  --prov-psd: #c084fc;
+  --prov-exem: #8fa3b0;
+  --prov-unassigned: #f5b942;
+
+  /* Badge / chip fill variants from body.view-newships #nsmCard .nc-badge
+     and related. Close shades are kept distinct; they are not merged. */
+  --badge-bg: #0d2a40;
+  --badge-border: #2c5675;
+  --badge-text: #cfe0ec;
+  --badge-ppsp-bg: rgba(63, 208, 201, .16);
+  --badge-ppsp-text: #c9f5f3;
+  --badge-apg-bg: rgba(110, 168, 254, .16);
+  --badge-apg-text: #d6e6ff;
+  --badge-psd-bg: rgba(192, 132, 252, .16);
+  --badge-psd-text: #f0e0ff;
+  --badge-unassigned-bg: rgba(242, 177, 52, .14);
+  --badge-unassigned-border: #f2b134;   /* distinct from --accent2 #f5b942 */
+  --badge-unassigned-text: #ffe3a8;
+  --match-border: rgba(242, 177, 52, .55);
+  --match-bar: #f2b134;
+  --match-bg: rgba(242, 177, 52, .09);
+  --match-text: #ffe3a8;
+  --nsm-start: #0b2335;
+  --nsm-end: #081b2a;
+  --nsm-border: #1d3d55;
+  --nsm-text: #dce7f0;
+  --nsm-muted: #9fb6c8;                 /* distinct from --dim #7fa3b8 */
+  --nsm-label: #7fa3bd;                 /* distinct from --dim */
+  --nsm-na: #7f97a8;
+  --nsm-select-bg: rgba(238, 64, 35, .17);
+  --nsm-select-bar: #ee4023;
+  --nsm-link-hover-text: #fff;
+
+  /* ---- Typography (viewer.html body / header / section / mono) ---- */
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", monospace;
+  --font-size: 14px;
+  --line-height: 1.45;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semimedium: 600;
+  --font-weight-semibold: 650;          /* .prov-code, .prov-count, .sum-badge.fail, NSM .v */
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;         /* NSM kicker, badges, h3, match label, h4 */
+  --fs-header: 18px;                    /* header h1, .header-date */
+  --fs-section: 15px;                   /* section h2 */
+  --fs-meta: 12px;                      /* #status, #refreshStamp, .meta, .sum-day */
+  --fs-mono: 12.5px;                    /* .row .ts */
+  --fs-day: 11px;                       /* .row .ts .day */
+  --fs-chip: 12.5px;
+  --fs-chip-compact: 10px;              /* .job-row .chip */
+  --fs-code: 11.5px;                    /* .prov-code, .areas, NSM body text */
+  --fs-count: 28px;                     /* .prov-count */
+  --fs-pct: 13px;
+  --fs-label: 10.5px;                   /* .now-label, .t-head, .sum-badge, NSM kicker */
+  --fs-k: 10px;                         /* NSM .kv .k */
+  --fs-v: 13.5px;                       /* NSM .kv .v */
+  --fs-headline: 14.5px;                /* .sum-headline */
+  --fs-about-name: 26px;
+  --fs-about-ver: 15px;
+  --fs-nsm-title: 22px;
+  --fs-ship-newships: 21px;             /* New Ships Monitor ship name (14px x 1.5) */
+  --fs-job: 11px;
+  --ls-header: 0.06em;
+  --ls-section: .05em;
+  --ls-code: .08em;
+  --ls-label: .06em;
+  --ls-kicker: .12em;
+  --ls-badge: .04em;
+
+  /* ---- Spacing, radii, logo, layout (viewer.html) ---- */
+  --pad-header: 10px 18px;
+  --gap-header: 10px;                   /* header is declared twice; the later value (10px) wins over 14px */
+  --gap-header-logo: 14px;              /* first header gap, recorded but overridden */
+  --pad-main: 14px 18px;
+  --gap-main: 14px;
+  --pad-btn: 6px 12px;
+  --pad-header-btn: 6px 10px;           /* header button, header .hdr-link (later override) */
+  --pad-panel-head: 10px 14px;
+  --pad-row: 6px 14px;
+  --pad-chip: 1px 8px;
+  --pad-card: 10px 12px 12px;
+  --pad-empty: 24px 14px;
+  --pad-toast: 10px 14px;
+  --pad-about: 22px 26px 18px;
+  --pad-badge: 3px 10px;
+  --pad-sum-badge: 1px 7px;
+  --radius-btn: 6px;
+  --radius-panel: 10px;
+  --radius-card: 8px;
+  --radius-chip: 10px;
+  --radius-badge: 999px;                /* .nc-badge */
+  --radius-sum-badge: 9px;
+  --radius-about: 14px;
+  --radius-ver: 14px;                   /* .about-ver */
+  --radius-nsm: 12px;
+  --logo-height: 72px;
+  --logo-url: url("assets/ppsp_logo_new.png");
+  --main-row-min: 260px;                /* main grid-template-rows minmax */
+  --panel-min: 160px;                   /* #alerts, #ships min-height */
+  --bar-height: 7px;
+  --toast-max: 420px;
+  --toast-inset: 18px;
+  --about-width: 560px;
+  --overlay-pad: 20px;
+  --spin-size: 11px;
+  --select-inset: 4px;                  /* NSM selected row left bar */
+
+  /* ---- Breakpoints present in viewer.html ----
+     These are PortVIEW's actual media-query widths, not rule 2.10's
+     767 px / 1199 px (see README gaps). */
+  --bp-job-2col: 1499px;
+  --bp-job-1col: 719px;
+  --bp-nsm-stack: 900px;
+  /* Rule 2.10 (OI, 24 Nov 2026 22:04 AEDT): touch targets, including all buttons, at least 44 px.
+     This floor supersedes PortVIEW's smaller button padding as a minimum size. */
+  --touch-min: 44px;
+
+  --pad-hdr-link: 5px 12px;             /* .hdr-link before header override */
+  --pad-about-ver: 3px 14px;
+  --pad-about-link: 8px 10px;
+  --gap-about-links: 8px;
+  --gap-inline: 10px;                   /* panel head gap, row gap, header-date margin uses 8px */
+  --gap-date: 8px;
+  --row-ts-col: 128px;
+  --pad-list-y: 4px;
+  --about-name-ls: .02em;
+  --about-link-min: 140px;
+  --about-max-offset: 40px;             /* max-height: calc(100vh - 40px) */
+  --overlay-blur: 2px;
+  --btn-disabled-opacity: .65;
+  --fresh-duration: 12s;
+  --fresh-bar: 3px;
+  --fs-toast: 13px;
+  --bar-radius: 4px;
+  --bar-margin: 8px 0;
+  --count-mt: 4px;
+  --sum-card-pad: 10px 14px 10px;
+  --sum-card-margin: 8px 0;
+  --day-opacity: .8;
+  --chip-margin: 2px 6px 0 0;
+  --count-lh: 1.1;
+  --row-ts-pad-top: 1px;                 /* .row .ts padding-top */
+  --about-ver-mt: 10px;                  /* .about-ver margin-top */
+  --about-links-margin: 14px 0 6px;
+
+  /* Shared tokens so a theme can restyle chrome without new names.
+     Default values preserve the PortVIEW look. */
+  --font-display: "Segoe UI", system-ui, -apple-system, sans-serif; /* same stack as --font-sans */
+  --app-bg: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%);
+  --logo-filter: none;
+  --heading-shadow: none;
+  --heading-color: var(--text);          /* header h1 inherits --text in viewer.html */
+}
+
+/* ------------------------------------------------------------------------
+   Lite-local tokens. Same selectors as the kit so missing data-theme still
+   gets the PortVIEW look. Values point at kit tokens wherever possible.
+   ------------------------------------------------------------------------ */
+:root,
+[data-theme="ppsp"],
+[data-theme="portview"] {
+  --lite-content-max: 1440px;
+  --lite-content-max-wide: 1680px;
+  --lite-pad-x: 18px;
+  --lite-pad-y: 10px;
+  --lite-pad-main-y: 14px;
+  --lite-gap: var(--gap-main);
+  --lite-gap-tight: var(--gap-date);
+  --lite-gap-inline: var(--gap-inline);
+  --fs-input: 16px;                     /* iOS does not zoom focused fields */
+  --lite-table-head-bg: var(--bg2);
+  --lite-row-hover: var(--accent-row-hover);
+  --lite-input-bg: var(--bg);
+  --lite-input-border: var(--line);
+  --lite-pill-selected-bg: var(--accent-tint);
+  --lite-pill-selected-border: var(--accent);
+  --lite-pill-selected-text: var(--text-bright);
+  --lite-status-new-bg: var(--badge-ppsp-bg);
+  --lite-status-new-text: var(--badge-ppsp-text);
+  --lite-status-new-border: var(--accent);
+  --lite-status-open-bg: var(--badge-unassigned-bg);
+  --lite-status-open-text: var(--badge-unassigned-text);
+  --lite-status-open-border: var(--badge-unassigned-border);
+  --lite-port-bg: var(--chip-bg);
+  --lite-port-border: var(--chip-border);
+  --lite-port-text: var(--accent2);
+  --lite-empty-border: var(--line);
+  --lite-card-rule: var(--row-rule);
+  --lite-label-color: var(--nsm-label);
+  --lite-strong: var(--text-bright);
+  --lite-footer-fg: var(--dim);
+  --lite-count-num: var(--fs-count);
+  --lite-vessel-fs: var(--fs-headline);
+  --lite-eta-fs: var(--fs-v);
+  --lite-spin-border: var(--accent-spin-track);
+  --lite-logo-header: var(--logo-height);
+  --lite-hairline: 1px;
+  --lite-outline: 2px;
+  --lite-outline-off: 2px;
+  --lite-spin-thick: 2px;
+  --lite-search-basis: 16rem;
+  --lite-freshness-max: 28rem;
+  --lite-sort-min: 12rem;
+  --lite-sort-basis: 14rem;
+  --lite-sort-pad-right: 2.2rem;
+  --lite-chevron-size: 0.45rem;
+  --lite-chevron-inset: 0.9rem;
+  --lite-kv-label: 6.2rem;
+  --lite-table-min: 70rem;
+  --lite-brand-basis: 16rem;
+  --lite-z-skip: 20;
+  --lite-z-thead: 1;
+}
+
+@media (max-width: 719px) {
+  :root,
+  [data-theme="ppsp"],
+  [data-theme="portview"] {
+    --lite-logo-header: 48px;
+    --lite-pad-x: 12px;
+    --lite-pad-y: 6px;
+    --lite-pad-main-y: 8px;
+    --lite-count-num: 20px;
+    --lite-vessel-fs: var(--fs-section);
+    --lite-gap: 10px;
+    --pad-card: 8px 10px 10px;
+  }
+}
+
+@media (min-width: 1500px) {
+  :root,
+  [data-theme="ppsp"],
+  [data-theme="portview"] {
+    --lite-content-max: var(--lite-content-max-wide);
+    --lite-pad-x: 24px;
+    --lite-pad-main-y: 18px;
+  }
+}
+
+
+/* ------------------------------------------------------------------------
+   Component rules — token values only
+   ------------------------------------------------------------------------ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--app-bg);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height);
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); }
+
+.skip-link {
+  position: absolute;
+  left: var(--lite-pad-x);
+  top: calc(var(--lite-pad-y) + env(safe-area-inset-top, 0px));
+  background: var(--accent);
+  color: var(--on-accent);
+  min-height: var(--touch-min);
+  padding: var(--pad-btn);
+  border-radius: var(--radius-btn);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  z-index: var(--lite-z-skip);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---- Header ---- */
+.site-header {
+  background: var(--header-bg);
+  border-bottom: var(--lite-hairline) solid var(--line);
+  padding: max(var(--lite-pad-y), env(safe-area-inset-top, 0px)) max(var(--lite-pad-x), env(safe-area-inset-right, 0px)) var(--lite-pad-y) max(var(--lite-pad-x), env(safe-area-inset-left, 0px));
+}
+
+.header-inner {
+  max-width: var(--lite-content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-header) var(--gap-header-logo);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-header-logo);
+  min-width: 0;
+  flex: 1 1 var(--lite-search-basis);
+}
+
+.brand-logo {
+  height: var(--lite-logo-header);
+  width: auto;
+  flex: 0 0 auto;
+  filter: var(--logo-filter);
+}
+
+.brand-text { min-width: 0; }
+
+.brand-text h1 {
+  margin: 0;
+  color: var(--heading-color);
+  font-family: var(--font-display);
+  font-size: var(--fs-header);
+  font-weight: var(--font-weight-semimedium);
+  letter-spacing: var(--ls-header);
+  text-shadow: var(--heading-shadow);
+  line-height: var(--count-lh);
+}
+
+.brand-text .sub {
+  margin: 0;
+  color: var(--dim);
+  font-size: var(--fs-meta);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lite-gap-tight) var(--lite-gap-inline);
+  margin-left: auto;
+}
+
+.freshness {
+  color: var(--dim);
+  font-size: var(--fs-meta);
+  line-height: var(--line-height);
+  max-width: var(--lite-freshness-max);
+}
+
+.freshness .stamp { color: var(--text); }
+.freshness.error { color: var(--danger); }
+
+.spin {
+  width: var(--spin-size);
+  height: var(--spin-size);
+  border: var(--lite-spin-thick) solid var(--lite-spin-border);
+  border-top-color: var(--accent);
+  border-radius: var(--radius-badge);
+  display: none;
+  animation: lite-spin 0.7s linear infinite;
+}
+.is-loading .spin { display: inline-block; }
+
+@keyframes lite-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Buttons, pills, fields (touch floor 44 px, rule 2.10) ---- */
+.btn,
+.pill,
+.search,
+.sort {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  font-family: var(--font-sans);
+  font-size: var(--fs-input);
+  line-height: var(--line-height);
+  border-radius: var(--radius-btn);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lite-gap-tight);
+  padding: var(--pad-btn);
+  border: var(--lite-hairline) solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-weight: var(--font-weight-semimedium);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible,
+.pill:focus-visible,
+.search:focus-visible,
+.sort:focus-visible {
+  outline: var(--lite-outline) solid var(--accent);
+  outline-offset: var(--lite-outline-off);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: var(--font-weight-bold);
+}
+.btn-primary:hover { background: var(--accent); border-color: var(--text-bright); }
+.btn:disabled {
+  opacity: var(--btn-disabled-opacity);
+  cursor: wait;
+}
+.btn:disabled:hover { border-color: var(--accent); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pad-chip) var(--pad-badge);
+  border: var(--lite-hairline) solid var(--line);
+  background: var(--card-bg);
+  color: var(--text);
+  font-weight: var(--font-weight-semimedium);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pill[aria-pressed="true"] {
+  background: var(--lite-pill-selected-bg);
+  border-color: var(--lite-pill-selected-border);
+  color: var(--lite-pill-selected-text);
+}
+
+.search,
+.sort {
+  background: var(--lite-input-bg);
+  color: var(--text);
+  border: var(--lite-hairline) solid var(--lite-input-border);
+  padding: var(--pad-btn);
+  width: 100%;
+}
+.search::placeholder { color: var(--dim); }
+.sort { appearance: none; padding-right: var(--lite-sort-pad-right); }
+
+.sort-wrap {
+  position: relative;
+  min-width: var(--lite-sort-min);
+  flex: 0 1 var(--lite-sort-basis);
+}
+.sort-wrap::after {
+  content: "";
+  position: absolute;
+  right: var(--lite-chevron-inset);
+  top: 50%;
+  width: var(--lite-chevron-size);
+  height: var(--lite-chevron-size);
+  border-right: var(--lite-spin-thick) solid var(--dim);
+  border-bottom: var(--lite-spin-thick) solid var(--dim);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* ---- Main ---- */
+.main {
+  max-width: var(--lite-content-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--lite-pad-main-y) max(var(--lite-pad-x), env(safe-area-inset-right, 0px)) 0 max(var(--lite-pad-x), env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--lite-gap);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lite-gap);
+  padding-bottom: calc(var(--lite-pad-main-y) + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---- Counts ---- */
+.counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--lite-gap-tight);
+}
+.count-card {
+  background: var(--card-bg);
+  border: var(--lite-hairline) solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: var(--pad-card);
+  min-width: 0;
+}
+.count-card .num {
+  display: block;
+  color: var(--lite-strong);
+  font-size: var(--lite-count-num);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--count-lh);
+  letter-spacing: var(--ls-label);
+}
+.count-card .lbl {
+  display: block;
+  margin-top: var(--count-mt);
+  color: var(--dim);
+  font-size: var(--fs-label);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+.count-card.new .num { color: var(--accent); }
+.count-card.zero .num { color: var(--dim); }
+
+@media (max-width: 719px) {
+  .counts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .count-card { grid-column: span 2; }
+  .count-card.wep,
+  .count-card.new { grid-column: span 3; }
+}
+
+/* ---- Toolbar ---- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lite-gap-tight) var(--lite-gap-inline);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lite-gap-tight);
+}
+
+.search-wrap {
+  flex: 1 1 var(--lite-search-basis);
+  min-width: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: var(--lite-hairline);
+  height: var(--lite-hairline);
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.result-meta {
+  color: var(--dim);
+  font-size: var(--fs-meta);
+  margin: 0;
+}
+
+/* ---- Shared badges ---- */
+.badge,
+.port-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-badge);
+  font-size: var(--fs-chip-compact);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--ls-badge);
+  text-transform: uppercase;
+  padding: var(--pad-sum-badge);
+  border: var(--lite-hairline) solid transparent;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.badge-new {
+  background: var(--lite-status-new-bg);
+  color: var(--lite-status-new-text);
+  border-color: var(--lite-status-new-border);
+}
+.badge-open {
+  background: var(--lite-status-open-bg);
+  color: var(--lite-status-open-text);
+  border-color: var(--lite-status-open-border);
+}
+.port-pill {
+  background: var(--lite-port-bg);
+  color: var(--lite-port-text);
+  border-color: var(--lite-port-border);
+}
+
+.muted { color: var(--dim); }
+.mono { font-family: var(--font-mono); font-size: var(--fs-mono); }
+.vessel {
+  color: var(--lite-strong);
+  font-weight: var(--font-weight-semimedium);
+  font-size: var(--lite-vessel-fs);
+}
+.eta { font-family: var(--font-mono); font-size: var(--lite-eta-fs); color: var(--text); }
+
+/* ---- Table (PC, wider than 900 px) ---- */
+.table-wrap {
+  display: none;
+  background: var(--panel-fill);
+  border: var(--lite-hairline) solid var(--line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow);
+  overflow: auto;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+table.ships {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: var(--lite-table-min);
+}
+
+table.ships th,
+table.ships td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--pad-row);
+  border-bottom: var(--lite-hairline) solid var(--row-rule);
+}
+
+table.ships th {
+  position: sticky;
+  top: 0;
+  z-index: var(--lite-z-thead);
+  background: var(--lite-table-head-bg);
+  color: var(--heading-dashboard);
+  font-size: var(--fs-label);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--ls-section);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+table.ships tbody tr:hover { background: var(--lite-row-hover); }
+table.ships td { font-size: var(--fs-v); }
+table.ships .vessel { font-size: var(--font-size); }
+table.ships .eta,
+table.ships .mono { white-space: nowrap; }
+table.ships .dims,
+table.ships .origin,
+table.ships .typeflag { overflow-wrap: anywhere; }
+
+/* ---- Cards (phone / tablet, 900 px and below) ---- */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lite-gap-inline);
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.ship-card {
+  background: var(--panel-fill);
+  border: var(--lite-hairline) solid var(--line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow);
+  padding: var(--pad-card);
+}
+
+.ship-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lite-gap-tight);
+  margin-bottom: var(--lite-gap-tight);
+}
+
+.ship-card-head .titles { min-width: 0; }
+.ship-card-head .flags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--pad-sum-badge);
+  flex: 0 0 auto;
+}
+
+.ship-card .kv {
+  display: grid;
+  grid-template-columns: var(--lite-kv-label) 1fr;
+  gap: var(--pad-list-y) var(--lite-gap-tight);
+  border-top: var(--lite-hairline) solid var(--lite-card-rule);
+  padding-top: var(--lite-gap-tight);
+  margin: 0;
+}
+.ship-card .kv dt {
+  color: var(--lite-label-color);
+  font-size: var(--fs-k);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  margin: 0;
+  padding-top: var(--row-ts-pad-top);
+}
+.ship-card .kv dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Empty / error ---- */
+.empty {
+  background: var(--card-bg-muted);
+  border: var(--lite-hairline) dashed var(--lite-empty-border);
+  border-radius: var(--radius-panel);
+  color: var(--dim);
+  text-align: center;
+  padding: var(--pad-empty);
+  font-size: var(--fs-section);
+}
+.empty.error { color: var(--danger); border-color: var(--danger); }
+
+/* ---- Footer ---- */
+.site-footer {
+  margin: 0;
+  padding: var(--pad-row);
+  color: var(--lite-footer-fg);
+  font-size: var(--fs-meta);
+  flex: 0 0 auto;
+}
+.table-wrap .site-footer,
+.card-list .site-footer {
+  border-top: var(--lite-hairline) solid var(--row-rule);
+}
+.site-footer p { margin: 0 0 var(--lite-gap-tight); }
+
+@media (max-width: 719px) {
+  .header-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+  .freshness { max-width: none; flex: 1 1 var(--lite-sort-min); }
+  .btn-primary { margin-left: auto; }
+  .sort-wrap { flex: 1 1 100%; }
+  table.ships { min-width: 0; }
+}
+
+@media (min-width: 901px) and (max-width: 1499px) {
+  table.ships { min-width: 100%; }
+  table.ships th,
+  table.ships td { padding: var(--pad-row); }
+}
+
+/* View toggle must follow the base .table-wrap / .card-list rules. */
+@media (max-width: 900px) {
+  .table-wrap { display: none; }
+  .card-list { display: flex; }
+}
+@media (min-width: 901px) {
+  .table-wrap { display: block; }
+  .card-list { display: none; }
+}
+
