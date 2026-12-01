@@ -1,6 +1,7 @@
 /* Contestable Ships Lite — read-only client.
-   Fetches ./contestables.json on demand. No login, no writes, no logging.
-   PortVIEW (PVT) theme. Public-safe feed only (REQ-005.6). */
+   Fetches ./contestables.json immediately, then may call the public live
+   trigger (URL from ./trigger.json — no secrets) for a MagicPort refresh.
+   No login, no writes, no logging. PortVIEW (PVT) theme. Public-safe feed only (REQ-005.6). */
 (function () {
   "use strict";
 
@@ -11,6 +12,9 @@
     AUWEP: "Westernport"
   };
   var DASH = "—";
+  var POLL_MS = 10000;
+  var LIVE_TIMEOUT_MS = 12 * 60 * 1000;
+  var DEFAULT_COOLDOWN_S = 300;
 
   var state = {
     feed: null,
@@ -19,7 +23,14 @@
     query: "",
     sort: "eta",
     error: "",
-    loading: false
+    loading: false,
+    live: false,
+    liveNote: "",
+    triggerUrl: "",
+    cooldownS: DEFAULT_COOLDOWN_S,
+    pollTimer: null,
+    liveStartedAt: null,
+    baselineSweepAt: null
   };
 
   var els = {};
@@ -53,6 +64,27 @@
     if (!isFinite(number)) return String(value);
     var rounded = Math.round(number * 100) / 100;
     return String(rounded) + " m";
+  }
+
+
+  function minutesLabel(ms) {
+    var mins = Math.max(0, Math.round(ms / 60000));
+    if (mins < 1) return "less than a minute";
+    if (mins === 1) return "1 min";
+    return mins + " min";
+  }
+
+  function feedStamp(feed) {
+    if (!feed) return null;
+    return feed.sweep_at_aedt || feed.generated_at_aedt || null;
+  }
+
+  function feedAgeMs(feed) {
+    var stamp = feedStamp(feed);
+    if (!stamp) return Infinity;
+    var date = new Date(stamp);
+    if (isNaN(date.getTime())) return Infinity;
+    return Date.now() - date.getTime();
   }
 
   function formatStamp(iso) {
@@ -166,18 +198,26 @@
 
   function renderFreshness() {
     var node = els.freshness;
-    node.classList.toggle("error", !!state.error);
-    els.refreshBtn.classList.toggle("is-loading", state.loading);
-    els.refreshBtn.disabled = state.loading;
+    var busy = state.loading || state.live;
+    node.classList.toggle("error", !!state.error && !state.live);
+    els.refreshBtn.classList.toggle("is-loading", busy);
+    els.refreshBtn.disabled = busy;
+    if (state.live) {
+      node.textContent = state.liveNote || "Refreshing live from MagicPort… (takes a few minutes)";
+      return;
+    }
     if (state.loading && !state.feed) {
       node.textContent = "Loading current ships…";
       return;
     }
     if (state.loading) {
-      node.textContent = "Refreshing…";
+      node.textContent = "Checking the latest published sweep…";
       return;
     }
     var lines = [];
+    if (state.liveNote) {
+      lines.push(state.liveNote);
+    }
     if (state.feed) {
       var sweep = formatStamp(state.feed.sweep_at_aedt);
       var sid = state.feed.sweep_id ? " · Sweep " + state.feed.sweep_id : "";
@@ -304,9 +344,10 @@
     render();
   }
 
+
   function loadFeed() {
     state.loading = true;
-    state.error = "";
+    if (!state.live) state.error = "";
     renderFreshness();
     var url = "./contestables.json?t=" + Date.now();
     return fetch(url, { cache: "no-store" }).then(function (res) {
@@ -321,13 +362,163 @@
       state.feed = data;
       state.lastChecked = new Date();
       state.loading = false;
-      state.error = "";
+      if (!state.live) state.error = "";
       render();
+      return data;
     }).catch(function (err) {
       state.loading = false;
       state.error = (err && err.message) ? err.message : "Refresh failed.";
       render();
+      return null;
     });
+  }
+
+  function loadTrigger() {
+    return fetch("./trigger.json?t=" + Date.now(), { cache: "no-store" }).then(function (res) {
+      if (!res.ok) return null;
+      return res.json();
+    }).then(function (data) {
+      if (!data) return null;
+      state.triggerUrl = (data.trigger_url || "").replace(/\/$/, "");
+      if (data.cooldown_s) state.cooldownS = Number(data.cooldown_s) || DEFAULT_COOLDOWN_S;
+      return data;
+    }).catch(function () {
+      return null;
+    });
+  }
+
+  function triggerFetch(path, options) {
+    if (!state.triggerUrl) {
+      return Promise.reject(new Error("Live trigger is not configured."));
+    }
+    var opts = options || {};
+    opts.cache = "no-store";
+    opts.mode = "cors";
+    return fetch(state.triggerUrl + path, opts).then(function (res) {
+      return res.json().then(function (data) {
+        data._http = res.status;
+        return data;
+      });
+    });
+  }
+
+  function stopPolling() {
+    if (state.pollTimer) {
+      clearInterval(state.pollTimer);
+      state.pollTimer = null;
+    }
+  }
+
+  function finishLive(note, error) {
+    stopPolling();
+    state.live = false;
+    state.liveNote = note || "";
+    if (error) state.error = error;
+    state.loading = false;
+    render();
+  }
+
+  function sweepAdvanced(data) {
+    if (!data) return false;
+    var next = feedStamp(data);
+    if (!next) return false;
+    if (!state.baselineSweepAt) return true;
+    return next !== state.baselineSweepAt;
+  }
+
+  function pollLive() {
+    var started = state.liveStartedAt || Date.now();
+    if (Date.now() - started > LIVE_TIMEOUT_MS) {
+      finishLive(
+        "Live refresh timed out after 12 min — showing the last published sweep. Tap Refresh to try again.",
+        "Live refresh timed out."
+      );
+      loadFeed();
+      return;
+    }
+    var statusP = triggerFetch("/status", { method: "GET" }).catch(function () { return null; });
+    statusP.then(function (status) {
+      if (status && status.last_result === "error") {
+        finishLive(
+          "Live refresh did not finish — showing the last published sweep. Tap Refresh to try again.",
+          status.last_error || "Live sweep failed."
+        );
+        loadFeed();
+        return;
+      }
+      return loadFeed().then(function (data) {
+        if (sweepAdvanced(data)) {
+          finishLive("Live sweep just published.");
+        }
+      });
+    });
+  }
+
+  function beginLive(initial) {
+    stopPolling();
+    state.live = true;
+    state.liveNote = "Refreshing live from MagicPort… (takes a few minutes)";
+    state.liveStartedAt = Date.now();
+    state.baselineSweepAt = feedStamp(state.feed);
+    state.error = "";
+    render();
+    if (initial && initial.state === "error") {
+      finishLive("Live refresh did not start.", initial.last_error || "Live sweep failed.");
+      return;
+    }
+    state.pollTimer = setInterval(pollLive, POLL_MS);
+    setTimeout(pollLive, 2000);
+  }
+
+  function requestLiveRefresh(fromOpen) {
+    return loadTrigger().then(function () {
+      if (!state.triggerUrl) {
+        if (!fromOpen) {
+          state.liveNote = "";
+          state.error = "";
+          return loadFeed();
+        }
+        return null;
+      }
+      return triggerFetch("/refresh", { method: "POST" }).then(function (data) {
+        if (!data) throw new Error("No response from the live trigger.");
+        if (data.state === "cooldown") {
+          var remain = Number(data.cooldown_remaining_s) || 0;
+          var age = feedAgeMs(state.feed);
+          var swept = isFinite(age) ? minutesLabel(age) : "recently";
+          state.live = false;
+          state.liveNote = "Up to date — swept " + swept + " ago (next live refresh in " + minutesLabel(remain * 1000) + ")";
+          state.error = "";
+          render();
+          return loadFeed();
+        }
+        if (data.state === "started" || data.state === "running") {
+          beginLive(data);
+          return data;
+        }
+        throw new Error("Unexpected trigger state: " + (data.state || "unknown"));
+      }).catch(function (err) {
+        if (fromOpen) {
+          state.error = "";
+          state.liveNote = "";
+          render();
+          return null;
+        }
+        state.live = false;
+        state.liveNote = "";
+        state.error = (err && err.message) ? err.message : "Live trigger unreachable.";
+        render();
+        return loadFeed();
+      });
+    });
+  }
+
+  function maybeAutoRefresh() {
+    var cooldownMs = (state.cooldownS || DEFAULT_COOLDOWN_S) * 1000;
+    if (feedAgeMs(state.feed) < cooldownMs) {
+      return;
+    }
+    requestLiveRefresh(true);
   }
 
   function bind() {
@@ -342,7 +533,7 @@
     els.cardView = $("cardView");
 
     els.refreshBtn.addEventListener("click", function () {
-      loadFeed();
+      requestLiveRefresh(false);
     });
     els.filters.addEventListener("click", function (event) {
       var btn = event.target.closest(".pill");
@@ -362,7 +553,11 @@
   function init() {
     bind();
     render();
-    loadFeed();
+    loadTrigger().then(function () {
+      return loadFeed();
+    }).then(function () {
+      maybeAutoRefresh();
+    });
   }
 
   if (document.readyState === "loading") {
