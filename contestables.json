@@ -1,14 +1,14 @@
 {
-  "generated_at_aedt": "2026-12-01T23:59:03+11:00",
-  "sweep_at_aedt": "2026-12-01T23:58:29+11:00",
-  "sweep_id": "2026-12-01_2358",
+  "generated_at_aedt": "2026-12-02T10:22:48+11:00",
+  "sweep_at_aedt": "2026-12-02T08:01:50+11:00",
+  "sweep_id": "2026-12-02_0801",
   "timezone": "Australia/Melbourne",
   "counts": {
     "total": 21,
     "AUMEL": 8,
     "AUGEX": 13,
     "AUWEP": 0,
-    "new": 2
+    "new": 4
   },
   "ships": [
     {
@@ -369,7 +369,7 @@
       "gt": null,
       "dwt": 49953,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "Bungo Star",
@@ -409,7 +409,7 @@
       "gt": null,
       "dwt": 50448,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "Yasa Lotus",
