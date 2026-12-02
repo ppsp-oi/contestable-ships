@@ -1,36 +1,16 @@
 {
-  "generated_at_aedt": "2026-12-03T07:53:38+11:00",
-  "sweep_at_aedt": "2026-12-02T08:01:50+11:00",
-  "sweep_id": "2026-12-02_0801",
+  "generated_at_aedt": "2026-12-03T07:59:24+11:00",
+  "sweep_at_aedt": "2026-12-03T07:58:47+11:00",
+  "sweep_id": "2026-12-03_0758",
   "timezone": "Australia/Melbourne",
   "counts": {
-    "total": 21,
-    "AUMEL": 8,
-    "AUGEX": 13,
+    "total": 17,
+    "AUMEL": 5,
+    "AUGEX": 12,
     "AUWEP": 0,
     "new": 4
   },
   "ships": [
-    {
-      "vessel_name": "Al Danah",
-      "imo": "9614103",
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-04T18:00:00+11:00",
-        "display": "Fri 04 Dec 2026, 18:00 AEDT"
-      },
-      "origin": "Singapore Anch. 4, Singapore",
-      "vessel_type": "Bulk Carrier",
-      "flag": "Marshall Islands",
-      "loa_m": 189.98,
-      "beam_m": 32.26,
-      "draught_m": null,
-      "gt": 32355,
-      "dwt": 54683,
-      "agency": "MONSON",
-      "contestable_status": "Unallocated"
-    },
     {
       "vessel_name": "CCFort Saint Charles",
       "imo": "9809849",
@@ -108,7 +88,7 @@
       "draught_m": null,
       "gt": 31874,
       "dwt": 55863,
-      "agency": null,
+      "agency": "ISS",
       "contestable_status": "Unallocated"
     },
     {
@@ -270,66 +250,6 @@
       "dwt": 81594,
       "agency": null,
       "contestable_status": "New"
-    },
-    {
-      "vessel_name": "Torm Damini",
-      "imo": "9682370",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-12T23:00:00+11:00",
-        "display": "Sat 12 Dec 2026, 23:00 AEDT"
-      },
-      "origin": "Daesan/Seosan Anch., Korea",
-      "vessel_type": "Tanker",
-      "flag": "Denmark",
-      "loa_m": 183,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 29553,
-      "dwt": 49680,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "Maersk Neston",
-      "imo": "9215907",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-13T00:00:00+11:00",
-        "display": "Sun 13 Dec 2026, 00:00 AEDT"
-      },
-      "origin": "Hong Kong, Hong Kong",
-      "vessel_type": "Container",
-      "flag": "Singapore",
-      "loa_m": 210,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 26718,
-      "dwt": 34723,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "Bougainville",
-      "imo": "9581693",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-13T18:00:00+11:00",
-        "display": "Sun 13 Dec 2026, 18:00 AEDT"
-      },
-      "origin": "Singapore, Singapore",
-      "vessel_type": "Tanker",
-      "flag": "Marshall Islands",
-      "loa_m": 183,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 29980,
-      "dwt": 50626,
-      "agency": null,
-      "contestable_status": "Unallocated"
     },
     {
       "vessel_name": "Bird of Paradise",
