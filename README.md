@@ -89,11 +89,17 @@ calls the same script via `../run_live_sweep.py --publish`.
    A quick tunnel URL changes if `cloudflared` is restarted; the watchdog
    does that on its own while the box is up, and republishes `trigger.json`.
    After a box reboot, start both scripts again.
-2. Keep a signed-in MagicPort session on the isolated Chrome profile
-   (`.chrome-ud-copy/`, gitignored). The runner never uses the live desktop
-   Chrome lock file, and it never prints cookies or tokens.
+2. Keep MagicPort signed in on the box browser. Every live sweep re-copies the
+   session from the live signed-in profile into `.chrome-ud-copy/` (gitignored),
+   re-syncs and retries once on a login redirect, and only then reports that a
+   fresh browser sign-in is needed on the box. The runner never opens the live
+   desktop Chrome lock file, and it never prints cookies or tokens.
 3. Opening the live page or tapping Refresh posts to the tunnel when the
    published sweep is older than five minutes. If the trigger is unreachable,
    Refresh still reloads `contestables.json` and the status bar says the live
-   trigger is temporarily offline.
+   trigger is unreachable. A failed live sweep shows "Live refresh did not
+   finish - last sweep ... AEDT. Tap Refresh to try again." (never "Up to date").
+   Resuming the app (pageshow / visibilitychange) re-checks the feed and
+   refreshes if it is older than five minutes. The trigger waits only 20 s after
+   a failed sweep (5 min after a good one).
 
