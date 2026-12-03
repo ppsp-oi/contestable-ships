@@ -1,12 +1,12 @@
 {
-  "generated_at_aedt": "2026-12-03T19:55:37+11:00",
-  "sweep_at_aedt": "2026-12-03T13:15:41+11:00",
-  "sweep_id": "2026-12-03_1315",
+  "generated_at_aedt": "2026-12-03T22:45:30+11:00",
+  "sweep_at_aedt": "2026-12-03T22:44:59+11:00",
+  "sweep_id": "2026-12-03_2244",
   "timezone": "Australia/Melbourne",
   "counts": {
-    "total": 19,
+    "total": 20,
     "AUMEL": 6,
-    "AUGEX": 13,
+    "AUGEX": 14,
     "AUWEP": 0,
     "new": 1
   },
@@ -97,8 +97,8 @@
       "port": "Geelong",
       "port_code": "AUGEX",
       "eta_aedt": {
-        "iso": "2026-12-11T01:00:00+11:00",
-        "display": "Fri 11 Dec 2026, 01:00 AEDT"
+        "iso": "2026-12-11T00:00:00+11:00",
+        "display": "Fri 11 Dec 2026, 00:00 AEDT"
       },
       "origin": "Lianyungang Anch., China",
       "vessel_type": "Tanker",
@@ -149,6 +149,26 @@
       "gt": null,
       "dwt": null,
       "agency": "Borthwick",
+      "contestable_status": "Unallocated"
+    },
+    {
+      "vessel_name": "Tampa I",
+      "imo": "9196840",
+      "port": "Melbourne",
+      "port_code": "AUMEL",
+      "eta_aedt": {
+        "iso": "2026-12-11T12:00:00+11:00",
+        "display": "Fri 11 Dec 2026, 12:00 AEDT"
+      },
+      "origin": "Kaohsiung, Taiwan",
+      "vessel_type": "Container",
+      "flag": "Liberia",
+      "loa_m": 304,
+      "beam_m": null,
+      "draught_m": null,
+      "gt": 74661,
+      "dwt": 81594,
+      "agency": null,
       "contestable_status": "Unallocated"
     },
     {
@@ -208,26 +228,6 @@
       "draught_m": null,
       "gt": 36946,
       "dwt": 38598,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "Tampa I",
-      "imo": "9196840",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-13T06:00:00+11:00",
-        "display": "Sun 13 Dec 2026, 06:00 AEDT"
-      },
-      "origin": "Kaohsiung, Taiwan",
-      "vessel_type": "Container",
-      "flag": "Liberia",
-      "loa_m": 304,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 74661,
-      "dwt": 81594,
       "agency": null,
       "contestable_status": "Unallocated"
     },
@@ -310,6 +310,26 @@
       "dwt": 21055,
       "agency": null,
       "contestable_status": "New"
+    },
+    {
+      "vessel_name": "SEARANGER",
+      "imo": "9442158",
+      "port": "Geelong",
+      "port_code": "AUGEX",
+      "eta_aedt": {
+        "iso": "2026-12-17T04:00:00+11:00",
+        "display": "Thu 17 Dec 2026, 04:00 AEDT"
+      },
+      "origin": null,
+      "vessel_type": "Tanker",
+      "flag": "Hong Kong",
+      "loa_m": null,
+      "beam_m": null,
+      "draught_m": null,
+      "gt": null,
+      "dwt": 109165,
+      "agency": null,
+      "contestable_status": "Unallocated"
     },
     {
       "vessel_name": "African Redwing",
