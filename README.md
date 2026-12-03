@@ -89,10 +89,13 @@ calls the same script via `../run_live_sweep.py --publish`.
    A quick tunnel URL changes if `cloudflared` is restarted; the watchdog
    does that on its own while the box is up, and republishes `trigger.json`.
    After a box reboot, start both scripts again.
-2. Keep MagicPort signed in on the box browser. Every live sweep re-copies the
-   session from the live signed-in profile into `.chrome-ud-copy/` (gitignored),
-   re-syncs and retries once on a login redirect, and only then reports that a
-   fresh browser sign-in is needed on the box. The runner never opens the live
+2. Keep MagicPort signed in on the box browser. From release 2026-017 the
+   sweep keeps ONE persistent isolated session in `.chrome-ud-copy/` (gitignored):
+   MagicPort rotates its refresh token whenever the two-hour session renews, so
+   the session is reused as-is after each sweep and seeded from the live signed-in
+   profile only when it has none or the live profile holds a newer sign-in. If
+   MagicPort signs the box out, the sweep fails fast with "MagicPort sign-in
+   needed"; one sign-in on the box restores it. The runner never opens the live
    desktop Chrome lock file, and it never prints cookies or tokens.
 3. Opening the live page or tapping Refresh posts to the tunnel when the
    published sweep is older than five minutes. If the trigger is unreachable,
