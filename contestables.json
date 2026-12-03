@@ -1,12 +1,12 @@
 {
-  "generated_at_aedt": "2026-12-03T12:08:16+11:00",
-  "sweep_at_aedt": "2026-12-03T10:42:00+11:00",
-  "sweep_id": "2026-12-03_1042",
+  "generated_at_aedt": "2026-12-03T12:54:11+11:00",
+  "sweep_at_aedt": "2026-12-03T12:53:42+11:00",
+  "sweep_id": "2026-12-03_1253",
   "timezone": "Australia/Melbourne",
   "counts": {
-    "total": 17,
+    "total": 19,
     "AUMEL": 6,
-    "AUGEX": 11,
+    "AUGEX": 13,
     "AUWEP": 0,
     "new": 1
   },
@@ -329,6 +329,46 @@
       "gt": 25240,
       "dwt": 40101,
       "agency": "Borthwick",
+      "contestable_status": "Unallocated"
+    },
+    {
+      "vessel_name": "GOLDEN PRELUDE",
+      "imo": "9881079",
+      "port": "Geelong",
+      "port_code": "AUGEX",
+      "eta_aedt": {
+        "iso": "2026-12-17T12:00:00+11:00",
+        "display": "Thu 17 Dec 2026, 12:00 AEDT"
+      },
+      "origin": null,
+      "vessel_type": "Tanker",
+      "flag": "Liberia",
+      "loa_m": null,
+      "beam_m": null,
+      "draught_m": null,
+      "gt": null,
+      "dwt": 12435,
+      "agency": null,
+      "contestable_status": "Unallocated"
+    },
+    {
+      "vessel_name": "HISPANIA GRAECA II",
+      "imo": "1060148",
+      "port": "Geelong",
+      "port_code": "AUGEX",
+      "eta_aedt": {
+        "iso": "2026-12-18T00:00:00+11:00",
+        "display": "Fri 18 Dec 2026, 00:00 AEDT"
+      },
+      "origin": null,
+      "vessel_type": "Bulk Carrier",
+      "flag": "Cyprus",
+      "loa_m": null,
+      "beam_m": null,
+      "draught_m": null,
+      "gt": null,
+      "dwt": 82707,
+      "agency": null,
       "contestable_status": "Unallocated"
     },
     {

@@ -87,6 +87,35 @@
     return Date.now() - date.getTime();
   }
 
+  function formatClock(iso) {
+    if (!iso) return DASH;
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return String(iso);
+    var parts = new Intl.DateTimeFormat("en-AU", {
+      timeZone: TZ,
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZoneName: "short"
+    }).formatToParts(date);
+    var map = {};
+    parts.forEach(function (part) {
+      map[part.type] = part.value;
+    });
+    return map.weekday + " " + map.hour + ":" + map.minute + " " + (map.timeZoneName || "AEDT");
+  }
+
+  function failedNote(detail) {
+    var note = "Live refresh did not finish \u2014 last sweep " + formatClock(feedStamp(state.feed)) +
+      ". Tap Refresh to try again.";
+    var msg = String(detail || "");
+    if (/MagicPort/i.test(msg) && /(login|sign|session)/i.test(msg)) {
+      note += " (MagicPort sign-in needed on the box.)";
+    }
+    return note;
+  }
+
   function formatStamp(iso) {
     if (!iso) return DASH;
     var date = new Date(iso);
@@ -476,10 +505,7 @@
     var statusP = triggerFetch("/status", { method: "GET" }).catch(function () { return null; });
     statusP.then(function (status) {
       if (status && status.last_result === "error") {
-        finishLive(
-          "Live refresh did not finish — showing the last published sweep. Tap Refresh to try again.",
-          status.last_error || "Live sweep failed."
-        );
+        finishLive(failedNote(status.last_error), "");
         loadFeed();
         return;
       }
@@ -500,7 +526,7 @@
     state.error = "";
     render();
     if (initial && initial.state === "error") {
-      finishLive("Live refresh did not start.", initial.last_error || "Live sweep failed.");
+      finishLive(failedNote(initial.last_error), "");
       return;
     }
     state.pollTimer = setInterval(pollLive, POLL_MS);
@@ -518,11 +544,18 @@
       return triggerFetch("/refresh", { method: "POST" }).then(function (data) {
         if (!data) throw new Error("No response from the live trigger.");
         if (data.state === "cooldown") {
+          state.live = false;
+          if (data.last_result === "error") {
+            // Never claim "Up to date" when the last live sweep failed.
+            state.liveNote = failedNote(data.last_error);
+            state.error = "";
+            render();
+            return loadFeed();
+          }
           var remain = Number(data.cooldown_remaining_s) || 0;
           var age = feedAgeMs(state.feed);
           var swept = isFinite(age) ? minutesLabel(age) : "recently";
-          state.live = false;
-          state.liveNote = "Up to date — swept " + swept + " ago (next live refresh in " + minutesLabel(remain * 1000) + ")";
+          state.liveNote = "Up to date \u2014 swept " + swept + " ago (next live refresh in " + minutesLabel(remain * 1000) + ")";
           state.error = "";
           render();
           return loadFeed();
@@ -533,19 +566,20 @@
         }
         throw new Error("Unexpected trigger state: " + (data.state || "unknown"));
       }).catch(function (err) {
-        if (fromOpen) {
-          // Auto-refresh on open stays quiet: keep the published list, no status flash.
-          state.error = "";
-          state.liveNote = "";
-          render();
-          return loadFeed();
-        }
-        if (isTriggerOffline(err)) {
-          return showOfflineFeed();
-        }
+        // Keep the published list visible; always explain why it was not refreshed.
+        // (loadFeed clears state.error, so the explanation lives in liveNote.)
         state.live = false;
-        state.liveNote = "";
-        state.error = (err && err.message) ? err.message : "Live trigger unreachable.";
+        state.error = "";
+        if (isTriggerOffline(err)) {
+          state.liveNote = fromOpen
+            ? "Couldn't reach the live refresh service \u2014 showing the latest published sweep (" +
+              formatClock(feedStamp(state.feed)) + "). Tap Refresh to try again."
+            : OFFLINE_NOTE;
+        } else {
+          state.liveNote = "Live refresh failed" +
+            ((err && err.message) ? " (" + err.message + ")" : "") +
+            " \u2014 showing the latest published sweep (" + formatClock(feedStamp(state.feed)) + ").";
+        }
         render();
         return loadFeed();
       });
@@ -589,12 +623,49 @@
     });
   }
 
+  var ready = false;
+  var lastResumeAt = 0;
+  var RESUME_MIN_GAP_MS = 10000;
+
+  // iOS Home Screen / Safari resume: DOMContentLoaded does not fire again, so
+  // re-check the feed and auto-refresh when it is older than the cooldown.
+  function onResume() {
+    if (!ready) return;
+    var now = Date.now();
+    if (now - lastResumeAt < RESUME_MIN_GAP_MS) return;
+    lastResumeAt = now;
+    if (state.live) {
+      // Timers are suspended while backgrounded: poll straight away.
+      pollLive();
+      return;
+    }
+    if (state.loading) return;
+    loadFeed().then(function () {
+      maybeAutoRefresh();
+    });
+  }
+
+  function bindResume() {
+    window.addEventListener("pageshow", function (event) {
+      if (event && event.persisted) {
+        lastResumeAt = 0; // restored from bfcache: always re-check
+      }
+      onResume();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") onResume();
+    });
+  }
+
   function init() {
     bind();
+    bindResume();
     render();
     loadTrigger().then(function () {
       return loadFeed();
     }).then(function () {
+      ready = true;
+      lastResumeAt = Date.now();
       maybeAutoRefresh();
     });
   }
