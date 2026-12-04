@@ -1,14 +1,14 @@
 {
-  "generated_at_aedt": "2026-12-05T07:54:40+11:00",
-  "sweep_at_aedt": "2026-12-04T08:00:43+11:00",
-  "sweep_id": "2026-12-04_0800",
+  "generated_at_aedt": "2026-12-05T07:56:43+11:00",
+  "sweep_at_aedt": "2026-12-05T07:55:45+11:00",
+  "sweep_id": "2026-12-05_0755",
   "timezone": "Australia/Melbourne",
   "counts": {
-    "total": 21,
-    "AUMEL": 7,
-    "AUGEX": 14,
+    "total": 18,
+    "AUMEL": 6,
+    "AUGEX": 12,
     "AUWEP": 0,
-    "new": 1
+    "new": 7
   },
   "ships": [
     {
@@ -112,26 +112,6 @@
       "contestable_status": "Unallocated"
     },
     {
-      "vessel_name": "Chem Spark",
-      "imo": "9731743",
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-11T00:00:00+11:00",
-        "display": "Fri 11 Dec 2026, 00:00 AEDT"
-      },
-      "origin": "Lianyungang Anch., China",
-      "vessel_type": "Tanker",
-      "flag": "Marshall Islands",
-      "loa_m": 160,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 16084,
-      "dwt": 27128,
-      "agency": "ISS",
-      "contestable_status": "Unallocated"
-    },
-    {
       "vessel_name": "Creole Sun",
       "imo": "9850214",
       "port": "Geelong",
@@ -189,7 +169,7 @@
       "gt": 74661,
       "dwt": 81594,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "Lavender",
@@ -208,26 +188,6 @@
       "draught_m": null,
       "gt": null,
       "dwt": null,
-      "agency": "ISS",
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "Wooyang Elite",
-      "imo": "9731391",
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-11T22:45:00+11:00",
-        "display": "Fri 11 Dec 2026, 22:45 AEDT"
-      },
-      "origin": "Bontang, Indonesia",
-      "vessel_type": "Bulk Carrier",
-      "flag": "South Korea",
-      "loa_m": 187.88,
-      "beam_m": 30,
-      "draught_m": null,
-      "gt": 26436,
-      "dwt": 43368,
       "agency": "ISS",
       "contestable_status": "Unallocated"
     },
@@ -269,7 +229,7 @@
       "gt": 30131,
       "dwt": 49953,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "Bird of Paradise",
@@ -309,27 +269,7 @@
       "gt": 29877,
       "dwt": 50448,
       "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "MORNING CELESTA",
-      "imo": "9336062",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-15T03:00:00+11:00",
-        "display": "Tue 15 Dec 2026, 03:00 AEDT"
-      },
-      "origin": null,
-      "vessel_type": "Ro-Ro",
-      "flag": "Bahamas",
-      "loa_m": null,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 57542,
-      "dwt": 21055,
-      "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "SEARANGER",
@@ -349,7 +289,7 @@
       "gt": null,
       "dwt": 109165,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "African Redwing",
@@ -389,7 +329,7 @@
       "gt": null,
       "dwt": 12435,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "HISPANIA GRAECA II",
@@ -409,7 +349,7 @@
       "gt": null,
       "dwt": 82707,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "Yasa Lotus",
