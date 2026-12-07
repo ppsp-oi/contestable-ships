@@ -1,14 +1,14 @@
 {
-  "generated_at_aedt": "2026-12-08T07:56:43+11:00",
-  "sweep_at_aedt": "2026-12-07T08:05:53+11:00",
-  "sweep_id": "2026-12-07_0805",
+  "generated_at_aedt": "2026-12-08T08:14:29+11:00",
+  "sweep_at_aedt": "2026-12-08T07:59:29+11:00",
+  "sweep_id": "2026-12-08_0759",
   "timezone": "Australia/Melbourne",
   "counts": {
-    "total": 23,
-    "AUMEL": 8,
-    "AUGEX": 15,
+    "total": 18,
+    "AUMEL": 6,
+    "AUGEX": 12,
     "AUWEP": 0,
-    "new": 5
+    "new": 9
   },
   "ships": [
     {
@@ -69,7 +69,7 @@
       "gt": null,
       "dwt": 8767,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "21 Honor",
@@ -112,26 +112,6 @@
       "contestable_status": "Unallocated"
     },
     {
-      "vessel_name": "Creole Sun",
-      "imo": "9850214",
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-11T01:00:00+11:00",
-        "display": "Fri 11 Dec 2026, 01:00 AEDT"
-      },
-      "origin": "Onsan, Korea",
-      "vessel_type": "Tanker",
-      "flag": "Panama",
-      "loa_m": 183.07,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 29987,
-      "dwt": 49760,
-      "agency": "GULF",
-      "contestable_status": "Unallocated"
-    },
-    {
       "vessel_name": "Ideal C",
       "imo": null,
       "port": "Geelong",
@@ -169,7 +149,7 @@
       "gt": 74661,
       "dwt": 81594,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "Lavender",
@@ -212,46 +192,6 @@
       "contestable_status": "Unallocated"
     },
     {
-      "vessel_name": "HAKATAJIMA SUNSHINE",
-      "imo": "1015208",
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-14T11:01:00+11:00",
-        "display": "Mon 14 Dec 2026, 11:01 AEDT"
-      },
-      "origin": null,
-      "vessel_type": "Tanker",
-      "flag": "Panama",
-      "loa_m": null,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 30131,
-      "dwt": 49953,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "Bird of Paradise",
-      "imo": "1014618",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-14T13:00:00+11:00",
-        "display": "Mon 14 Dec 2026, 13:00 AEDT"
-      },
-      "origin": "Cochin Anch., India",
-      "vessel_type": "Bulk Carrier",
-      "flag": "Panama",
-      "loa_m": 183,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": 24595,
-      "dwt": 40259,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
       "vessel_name": "YANGZE 51",
       "imo": "1043188",
       "port": "Geelong",
@@ -269,7 +209,7 @@
       "gt": 29877,
       "dwt": 50448,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "SEARANGER",
@@ -289,7 +229,7 @@
       "gt": null,
       "dwt": 109165,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "African Redwing",
@@ -329,7 +269,7 @@
       "gt": null,
       "dwt": 12435,
       "agency": null,
-      "contestable_status": "Unallocated"
+      "contestable_status": "New"
     },
     {
       "vessel_name": "SL LARCH",
@@ -348,47 +288,7 @@
       "draught_m": null,
       "gt": null,
       "dwt": 71058,
-      "agency": null,
-      "contestable_status": "New"
-    },
-    {
-      "vessel_name": "HISPANIA GRAECA II",
-      "imo": "1060148",
-      "port": "Geelong",
-      "port_code": "AUGEX",
-      "eta_aedt": {
-        "iso": "2026-12-19T02:00:00+11:00",
-        "display": "Sat 19 Dec 2026, 02:00 AEDT"
-      },
-      "origin": null,
-      "vessel_type": "Bulk Carrier",
-      "flag": "Cyprus",
-      "loa_m": null,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": null,
-      "dwt": 82707,
-      "agency": null,
-      "contestable_status": "Unallocated"
-    },
-    {
-      "vessel_name": "ULSAN",
-      "imo": "9243306",
-      "port": "Melbourne",
-      "port_code": "AUMEL",
-      "eta_aedt": {
-        "iso": "2026-12-19T02:00:00+11:00",
-        "display": "Sat 19 Dec 2026, 02:00 AEDT"
-      },
-      "origin": null,
-      "vessel_type": "Container",
-      "flag": "Liberia",
-      "loa_m": null,
-      "beam_m": null,
-      "draught_m": null,
-      "gt": null,
-      "dwt": 52785,
-      "agency": null,
+      "agency": "MONSON",
       "contestable_status": "New"
     },
     {
